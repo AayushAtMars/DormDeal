@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DormDeal — Buy & Sell Within Your Hostel</title>
+  <meta name="description" content="DormDeal is a secondhand marketplace exclusively for hostel students. Buy and sell books, electronics, furniture and more within your campus community." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <!-- ── Navbar ─────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">Dorm<span>Deal</span></a>
+      <div class="navbar__links">
+        <a href="browse.html" class="hide-mobile">Browse</a>
+        <!-- Shown when logged out -->
+        <span id="nav-guest">
+          <a href="login.html">Login</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Sign Up Free</a>
+        </span>
+        <!-- Shown when logged in -->
+        <span id="nav-auth" style="display:none; align-items:center; gap:1rem;">
+          <a href="dashboard.html">Dashboard</a>
+          <span id="navbar-username"></span>
+          <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+        </span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ───────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container">
+      <h1>Your Campus Marketplace 🛒</h1>
+      <p>Buy and sell textbooks, electronics, furniture & more — right within your hostel community.</p>
+      <div class="hero__cta">
+        <a href="browse.html" class="btn btn-white">Browse Listings</a>
+        <a href="register.html" class="btn btn-outline" style="border-color:#fff; color:#fff;">Post an Item</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Feature Highlights ─────────────────────────────── -->
+  <section class="page-wrapper">
+    <div class="container">
+      <h2 class="text-center mb-lg">Why DormDeal?</h2>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1.5rem;">
+
+        <div class="card">
+          <div class="card__body text-center">
+            <div style="font-size:2.5rem; margin-bottom:0.75rem;">📚</div>
+            <h3>Books & Stationery</h3>
+            <p>Pass on your notes and textbooks to juniors at a fair price.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__body text-center">
+            <div style="font-size:2.5rem; margin-bottom:0.75rem;">💻</div>
+            <h3>Electronics</h3>
+            <p>Sell your old gadgets to fellow students who need them most.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__body text-center">
+            <div style="font-size:2.5rem; margin-bottom:0.75rem;">🛋️</div>
+            <h3>Furniture</h3>
+            <p>Chairs, study tables, fans — find hostel essentials at half the price.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__body text-center">
+            <div style="font-size:2.5rem; margin-bottom:0.75rem;">🚲</div>
+            <h3>Cycles & More</h3>
+            <p>From cycles to appliances — everything a hostel student needs.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA Banner ─────────────────────────────────────── -->
+  <section style="background: var(--color-primary-light); padding: 3rem 0; text-align:center;">
+    <div class="container">
+      <h2 style="color: var(--color-primary-dark);">Ready to sell something?</h2>
+      <p style="margin: 0.75rem 0 1.5rem;">It takes less than 2 minutes to post your first listing.</p>
+      <a href="register.html" class="btn btn-primary">Get Started — It's Free</a>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────── -->
+  <footer>
+    <p>© 2025 DormDeal · Made with ❤️ for hostel students</p>
+  </footer>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <script src="../js/auth.js"></script>
+  <script>
+    // Update navbar based on login state
+    if (isLoggedIn()) {
+      document.getElementById("nav-guest").style.display = "none";
+      document.getElementById("nav-auth").style.display = "flex";
+      const user = getUser();
+      if (user) document.getElementById("navbar-username").textContent = "Hi, " + user.name.split(" ")[0];
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+# DormDeal Project Report
+**Date:** April 12, 2026
+**Status:** Completed (Phase 1-5 Delivered)
+
+---
+
+## 1. Executive Summary
+**DormDeal** is a specialized, fast, and secure secondhand marketplace engineered exclusively for hostel students. The platform solves the persistent problem of campus waste and logistical friction by allowing students to easily buy and sell books, electronics, and dorm essentials within their immediate vicinity. The project was successfully brought from concept to completion through a structured 5-phase agile rollout.
+
+## 2. Technology Stack
+The platform was built prioritizing performance, low resource overhead, and scalability.
+
+- **Frontend:** Vanilla HTML5, CSS3, and JavaScript (Zero-framework architecture for blazing-fast load times)
+- **Backend API:** Node.js powered by the Express.js framework
+- **Database:** MongoDB Atlas (NoSQL) accessed via Mongoose ORM
+- **Authentication:** Stateless dual-payload JSON Web Tokens (JWT) coupled with Bcrypt.js password hashing
+- **Media Storage:** Cloudinary integrated with Multer for secure multipart form multipart file ingestion
+
+## 3. Key Implementations
+
+### Phase 1 & 2: Core Infrastructure & Item Management
+- **Authentication:** Developed robust sign-up, login, and silent credential verification endpoints preventing unauthorized data access.
+- **Listing Pipeline:** Engineered a CRUD (Create, Read, Update, Delete) product catalog. Users can quickly offload items through a custom drag-and-drop Image Upload Zone that constraints ingestion to 5MB and a hard limit of 3 files to reduce storage ballooning.
+  
+### Phase 3: Marketplace Discoverability
+- **Search & Filter Algorithms:** Released a dynamic public browsing portal (Browse view). Users can filter by exact taxonomy (Books, Cycles, Electronics), sort by recency or price, and utilize text-search against database text indexes.
+- **Privacy Gates:** Engineered a selective transparency gate on the `listing-detail` screen. While product specifications remain public, Contact Information (Name, Email, Hostel Location) is strictly locked behind user authentication to prevent campus spam and scrapers.
+
+### Phase 4: Administrative Moderation Hub
+- Built an isolated **Admin Dashboard** strictly governed by custom backend roles ([adminMiddleware](file:///home/aayu/Desktop/DormDeal/backend/middleware/adminMiddleware.js#1-12)).
+- The panel arms moderators with real-time tabular data management:
+  - Immediate suspension buttons ("Freeze" / "Unfreeze") for malicious users.
+  - Granular control over the marketplace to explicitly `Approve` or permanently [Delete](file:///home/aayu/Desktop/DormDeal/frontend/js/my-listings.js#125-129) rule-breaking listings.
+
+### Phase 5: Modern UI/UX Polish
+- Completed a global UI architectural overhaul transitioning the platform to a state-of-the-art **minimalist monochromatic design system**. 
+- Adopted ultra-modern cues popular in modern SaaS, such as stark typography (Inter font), unified shadow tokens, structural cards, pill-shaped UI components, and fluid non-blocking toast notifications.
+
+## 4. Security Highlights
+1. **Password Obfuscation:** 10-round bcrypt salting on user credentials.
+2. **Access Control (RBAC):** Separate middleware intercepts ([authMiddleware](file:///home/aayu/Desktop/DormDeal/backend/middleware/authMiddleware.js#4-41) and [adminMiddleware](file:///home/aayu/Desktop/DormDeal/backend/middleware/adminMiddleware.js#1-12)) physically reject requests possessing insufficient role tokens.
+3. **CORS Defense:** Cross-Origin Request defaults set securely via the proxy package.
+4. **Data Validation:** Mongoose strict schema enforcement drops malformed requests before committing to the disk.
+
+## 5. Conclusion
+DormDeal achieves its goal of serving as a closed-loop micro-economy. The system is extremely lightweight due to the lack of heavy frontend scaffolding (e.g., React/Angular) while retaining the structural layout and routing advantages common to modern Single Page Applications (SPAs). It is officially ready for beta deployment and campus rollouts.

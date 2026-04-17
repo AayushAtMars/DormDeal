@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — DormDeal</title>
+  <meta name="description" content="Create your free DormDeal account and start buying and selling within your hostel community." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+</head>
+<body class="auth-page">
+
+  <!-- ── Navbar ─────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">Dorm<span>Deal</span></a>
+      <div class="navbar__links">
+        <a href="login.html">Already have an account? <strong>Login</strong></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Auth Layout ─────────────────────────────────────── -->
+  <div class="auth-layout">
+
+    <!-- Left: brand panel -->
+    <div class="auth-brand">
+      <div class="auth-brand__icon">✨</div>
+      <h2>Join DormDeal</h2>
+      <p>Create a free account to post your items and discover great deals from students around you.</p>
+      <ul class="auth-brand__features">
+        <li>Free to join — always</li>
+        <li>Post in under 2 minutes</li>
+        <li>Chat directly with sellers</li>
+        <li>Campus-only community</li>
+      </ul>
+    </div>
+
+    <!-- Right: form -->
+    <div class="auth-form-panel">
+      <div class="auth-box">
+        <div class="auth-box__header">
+          <h1>Create Account</h1>
+          <p>Fill in your details to get started.</p>
+        </div>
+
+        <form id="registerForm" novalidate>
+
+          <!-- Full name -->
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input
+              type="text"
+              id="name"
+              class="form-control"
+              placeholder="John Doe"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              class="form-control"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              class="form-control"
+              placeholder="At least 6 characters"
+              autocomplete="new-password"
+              required
+              minlength="6"
+            />
+          </div>
+
+          <!-- Hostel name + Room number (side by side) -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="hostelName">Hostel Name</label>
+              <input
+                type="text"
+                id="hostelName"
+                class="form-control"
+                placeholder="e.g. Block A"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="roomNumber">Room Number</label>
+              <input
+                type="text"
+                id="roomNumber"
+                class="form-control"
+                placeholder="e.g. 204"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input
+              type="tel"
+              id="phone"
+              class="form-control"
+              placeholder="10-digit mobile number"
+              autocomplete="tel"
+              required
+            />
+          </div>
+
+          <!-- Error banner -->
+          <div class="auth-error" id="registerError"></div>
+
+          <button type="submit" class="btn btn-primary btn-full auth-submit" id="registerBtn">
+            Create Account
+          </button>
+
+        </form>
+
+        <div class="auth-switch">
+          Already have an account? <a href="login.html">Sign in</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script>
+    // Redirect already-logged-in users
+    redirectIfLoggedIn();
+
+    const registerForm  = document.getElementById("registerForm");
+    const registerBtn   = document.getElementById("registerBtn");
+    const registerError = document.getElementById("registerError");
+
+    function showError(msg) {
+      registerError.textContent = msg;
+      registerError.classList.add("visible");
+    }
+
+    function setLoading(loading) {
+      registerBtn.disabled = loading;
+      registerBtn.innerHTML = loading
+        ? '<span class="spinner"></span> Creating account…'
+        : "Create Account";
+    }
+
+    registerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      registerError.classList.remove("visible");
+
+      const name       = document.getElementById("name").value.trim();
+      const email      = document.getElementById("email").value.trim();
+      const password   = document.getElementById("password").value;
+      const hostelName = document.getElementById("hostelName").value.trim();
+      const roomNumber = document.getElementById("roomNumber").value.trim();
+      const phone      = document.getElementById("phone").value.trim();
+
+      // Client-side validation
+      if (!name || !email || !password || !hostelName || !roomNumber || !phone) {
+        showError("All fields are required.");
+        return;
+      }
+
+      if (password.length < 6) {
+        showError("Password must be at least 6 characters.");
+        return;
+      }
+
+      setLoading(true);
+
+      try {
+        const data = await api.post("/api/auth/register", {
+          name,
+          email,
+          password,
+          hostelName,
+          roomNumber,
+          phone,
+        });
+
+        // Save token + user to localStorage
+        saveAuth(data.token, data.user);
+
+        // Redirect to dashboard
+        window.location.href = "dashboard.html";
+      } catch (err) {
+        showError(err.message || "Registration failed. Please try again.");
+        setLoading(false);
+      }
+    });
+  </script>
+</body>
+</html>

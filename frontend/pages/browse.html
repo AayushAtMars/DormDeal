@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Listings — DormDeal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .browse-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .browse-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Filters Sidebar */
+    .filters-sidebar {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      align-self: start;
+      position: sticky;
+      top: 2rem;
+    }
+
+    .filter-group {
+      margin-bottom: 1.5rem;
+    }
+    .filter-group h4 {
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-muted);
+    }
+    .filter-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+    }
+    .filter-group input[type="radio"],
+    .filter-group input[type="checkbox"] {
+      margin-right: 0.5rem;
+      accent-color: var(--color-primary);
+    }
+
+    /* Range inputs styling */
+    .price-range {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .price-range input {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Search bar top */
+    .search-header {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .search-input-wrapper {
+      flex: 1;
+      position: relative;
+    }
+    .search-header input {
+      width: 100%;
+      padding: 1rem 1rem 1rem 3rem;
+      border-radius: 50px;
+      border: 2px solid var(--color-border);
+      font-size: 1.1rem;
+      transition: border-color var(--transition);
+    }
+    .search-header input:focus {
+      border-color: var(--color-primary);
+      outline: none;
+    }
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.2rem;
+      color: var(--color-muted);
+    }
+
+    /* Results */
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      color: var(--color-muted);
+    }
+
+    /* We reuse .listings-grid and .listing-card from style.css / global concept */
+    .listings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .listing-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+    .listing-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .listing-card__img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: #eee;
+    }
+
+    .listing-card__body {
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .listing-card__price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--color-primary-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .listing-card__title {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .listing-card__meta {
+      font-size: 0.85rem;
+      color: var(--color-muted);
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Specific badge for condition/category */
+    .mini-badge {
+      font-size: 0.7rem;
+      background: var(--color-background);
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--color-text-light);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">Dorm<span>Deal</span></a>
+      <div class="navbar__links" id="nav-links">
+        <!-- Injected via auth.js logic -->
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrapper container">
+
+    <div class="search-header">
+      <div class="search-input-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search for books, electronics, cycles..." autocomplete="off">
+      </div>
+      <button class="btn btn-primary" id="searchBtn" style="border-radius: 50px; padding: 0 2rem;">Search</button>
+    </div>
+
+    <div class="browse-layout">
+      <!-- Sidebar Filters -->
+      <aside class="filters-sidebar">
+        <!-- Categories -->
+        <div class="filter-group">
+          <h4>Category</h4>
+          <label><input type="radio" name="category" value="" checked> All</label>
+          <label><input type="radio" name="category" value="books"> Books & Notes</label>
+          <label><input type="radio" name="category" value="electronics"> Electronics</label>
+          <label><input type="radio" name="category" value="furniture"> Furniture & Decor</label>
+          <label><input type="radio" name="category" value="clothing"> Clothing</label>
+          <label><input type="radio" name="category" value="cycles"> Cycles</label>
+          <label><input type="radio" name="category" value="other"> Other</label>
+        </div>
+
+        <!-- Price -->
+        <div class="filter-group">
+          <h4>Price Range (₹)</h4>
+          <div class="price-range">
+            <input type="number" id="minPrice" placeholder="Min" min="0">
+            <span>-</span>
+            <input type="number" id="maxPrice" placeholder="Max" min="0">
+          </div>
+        </div>
+
+        <!-- Sort -->
+        <div class="filter-group">
+          <h4>Sort By</h4>
+          <select id="sortOrder" class="form-control">
+            <option value="-createdAt">Newest First</option>
+            <option value="createdAt">Oldest First</option>
+            <option value="price">Price: Low to High</option>
+            <option value="-price">Price: High to Low</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary btn-full" id="applyFiltersBtn">Apply Filters</button>
+        <button class="btn btn-outline btn-full mt-sm" id="resetFiltersBtn">Reset</button>
+      </aside>
+
+      <!-- Main Results Column -->
+      <section>
+        <div class="results-meta">
+          <span id="resultsCount">Loading...</span>
+        </div>
+
+        <div class="page-loader" id="loader">
+          <div class="spinner spinner-dark"></div>
+        </div>
+
+        <div id="emptyState" class="empty-state d-none" style="padding: 4rem 1rem;">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">🕵️</div>
+          <h3>No matches found</h3>
+          <p>Try adjusting your search or filters.</p>
+        </div>
+
+        <div class="listings-grid" id="listingsGrid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/browse.js"></script>
+</body>
+</html>

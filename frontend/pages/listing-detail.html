@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Listing Detail — DormDeal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .detail-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left col: Image Gallery & Details */
+    .gallery-main {
+      width: 100%;
+      height: 450px;
+      background: #fafafa;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .gallery-thumbnails {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .thumb {
+      width: 80px;
+      height: 80px;
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: all var(--transition);
+    }
+    
+    .thumb.active {
+      border-color: var(--color-primary);
+      opacity: 1;
+    }
+
+    .thumb img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    .detail-section {
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .detail-section h2 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Right col: Sticky pricing and contact card */
+    .buy-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      position: sticky;
+      top: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .item-price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--color-primary-dark);
+      margin-bottom: 0.5rem;
+      line-height: 1;
+    }
+
+    .item-title {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .item-meta {
+      display: flex;
+      gap: 1rem;
+      color: var(--color-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .seller-box {
+      background: #f8f9fa;
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .seller-box h4 {
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-muted);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Auth gate overlay on seller details */
+    .auth-gate {
+      text-align: center;
+      background: var(--color-primary-light);
+      padding: 1.5rem;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--color-primary);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">Dorm<span>Deal</span></a>
+      <div class="navbar__links" id="nav-links"></div>
+    </div>
+  </nav>
+
+  <main class="page-wrapper container">
+    <!-- Breadcrumb back -->
+    <a href="browse.html" class="text-muted" style="text-decoration:none;">← Back to Browse</a>
+
+    <div class="page-loader" id="loader" style="margin-top: 4rem;">
+      <div class="spinner spinner-dark"></div>
+    </div>
+
+    <!-- Error container -->
+    <div id="errorState" class="empty-state d-none">
+      <div style="font-size: 3rem; margin-bottom:1rem;">⚠️</div>
+      <h3 id="errorMsg">Listing not found</h3>
+      <a href="browse.html" class="btn btn-primary mt-sm">Go back</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="detail-layout d-none" id="mainContent">
+      
+      <!-- Left side: Images & Description -->
+      <div>
+        <div class="gallery-main" id="galleryMain">
+          <div id="badgeContainer" style="position:absolute; top:10px; left:10px; z-index:2;"></div>
+          <img src="" id="mainImg" alt="Listing Image">
+        </div>
+        
+        <div class="gallery-thumbnails" id="galleryThumbs">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="detail-section">
+          <h2>Description</h2>
+          <p id="descText" style="line-height: 1.6; white-space: pre-wrap; color: var(--color-text-light);"></p>
+        </div>
+
+        <div class="detail-section" style="border:none;">
+          <h2 style="font-size:1rem; color:var(--color-muted); margin-bottom:0.5rem; text-transform:uppercase;">Details</h2>
+          <ul style="list-style:none; padding:0; display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+            <li><strong>Category:</strong> <span id="categoryText"></span></li>
+            <li><strong>Posted:</strong> <span id="dateText"></span></li>
+            <li><strong>Location:</strong> <span id="hostelText"></span></li>
+            <li><strong>Views:</strong> <span id="viewsText">0</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right side: Purchase / Contact Info -->
+      <aside>
+        <div class="buy-card">
+          <div class="item-price" id="priceText"></div>
+          <h1 class="item-title" id="titleText"></h1>
+          
+          <div class="item-meta">
+            <span class="badge" style="background:#f1f1f1; color:#333;">🛒 <span id="catPill"></span></span>
+          </div>
+
+          <!-- Contact section -->
+          <div class="seller-box">
+            <h4>Seller Information</h4>
+            
+            <div id="contactInfo" class="d-none">
+              <div class="contact-item">
+                <div style="width:32px; height:32px; border-radius:50%; background:var(--color-primary); color:white; display:flex; align-items:center; justify-content:center; font-weight:bold;">
+                  <span id="sellerInitial">S</span>
+                </div>
+                <strong id="sellerName" style="font-size:1.1rem;"></strong>
+              </div>
+              
+              <div class="contact-item mt-md">
+                <span>📱</span>
+                <a href="#" id="sellerPhone" style="color:var(--color-primary-dark); font-weight:600; text-decoration:none;"></a>
+              </div>
+              
+              <div class="contact-item">
+                <span>✉️</span>
+                <a href="#" id="sellerEmail" style="color:var(--color-text-light); text-decoration:none;"></a>
+              </div>
+              
+              <div class="contact-item">
+                <span>🏢</span>
+                <span id="sellerHostel" style="color:var(--color-text-light);"></span>
+              </div>
+            </div>
+
+            <!-- Shown if user is NOT logged in -->
+            <div id="authGate" class="auth-gate d-none">
+              <p style="margin-bottom:1rem; font-size:0.9rem;">Please log in to view seller contact details.</p>
+              <a href="login.html" class="btn btn-primary btn-full">Log In Now</a>
+            </div>
+
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/listing-detail.js"></script>
+</body>
+</html>

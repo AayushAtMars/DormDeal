@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — DormDeal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 2rem;
+      min-height: 80vh;
+      margin-top: 1rem;
+    }
+
+    .admin-sidebar {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      align-self: start;
+    }
+
+    .admin-nav {
+      list-style: none;
+      padding: 0;
+    }
+
+    .admin-nav li {
+      margin-bottom: 0.5rem;
+    }
+
+    .admin-nav button {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border: none;
+      background: none;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      color: var(--color-text-light);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .admin-nav button:hover, .admin-nav button.active {
+      background: var(--color-primary-light);
+      color: var(--color-primary-dark);
+    }
+
+    /* Panels */
+    .admin-panel {
+      display: none;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+    }
+    .admin-panel.active {
+      display: block;
+    }
+
+    /* Tables */
+    .table-responsive {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    th, td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--color-border);
+    }
+    th {
+      font-weight: 600;
+      color: var(--color-muted);
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+    td {
+      font-size: 0.95rem;
+    }
+    
+    .action-btns {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">Dorm<span>Deal</span> <sup style="color:var(--color-danger);font-size:0.5em;">ADMIN</sup></a>
+      <div class="navbar__links">
+        <a href="dashboard.html">My Dashboard</a>
+        <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrapper container">
+    <h1 style="margin-bottom: 1rem;">Admin Control Panel</h1>
+
+    <div class="admin-layout">
+      <!-- Sidebar -->
+      <aside class="admin-sidebar">
+        <ul class="admin-nav">
+          <li><button class="active" onclick="switchTab('listings')" id="tab-listings">📦 Manage Listings</button></li>
+          <li><button onclick="switchTab('users')" id="tab-users">👥 Manage Users</button></li>
+        </ul>
+      </aside>
+
+      <!-- Content -->
+      <section>
+        
+        <div class="page-loader" id="loader">
+          <div class="spinner spinner-dark"></div>
+        </div>
+
+        <!-- LISTINGS PANEL -->
+        <div class="admin-panel active" id="panel-listings">
+          <h2>Listings</h2>
+          <p class="text-muted mb-md">Approve pending listings or remove violating posts.</p>
+          
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Seller</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="listingsTbody">
+                <!-- Data injected by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- USERS PANEL -->
+        <div class="admin-panel" id="panel-users">
+          <h2>Users</h2>
+          <p class="text-muted mb-md">Freeze or activate user accounts.</p>
+          
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersTbody">
+                <!-- Data injected by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <div id="toast-container"></div>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
